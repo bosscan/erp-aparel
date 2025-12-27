@@ -1,51 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - ERP Apparel</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Font tambahan agar lebih elegan */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
 </head>
-<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center p-6">
+<body class="bg-black text-gray-300 h-screen flex items-center justify-center">
 
-    <div class="w-full max-w-sm bg-white rounded-2xl shadow-xl overflow-hidden">
-        <div class="bg-indigo-600 p-8 text-center">
-            <h1 class="text-3xl font-bold text-white tracking-wide">ERP LOGIN</h1>
-            <p class="text-indigo-200 mt-2 text-sm">Masuk untuk mengelola produksi</p>
-        </div>
-
-        <div class="p-8">
-            <form action="/login" method="POST">
-                @csrf @if ($errors->any())
-                    <div class="mb-4 p-3 bg-red-100 text-red-700 rounded-lg text-sm">
-                        {{ $errors->first() }}
-                    </div>
-                @endif
-
-                <div class="mb-5">
-                    <label class="block text-gray-700 text-sm font-semibold mb-2">Email Address</label>
-                    <input type="email" name="email" 
-                        class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-300 focus:border-indigo-500 focus:bg-white focus:outline-none transition duration-200"
-                        placeholder="admin@erp.com" required>
-                </div>
-
-                <div class="mb-6">
-                    <label class="block text-gray-700 text-sm font-semibold mb-2">Password</label>
-                    <input type="password" name="password" 
-                        class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-300 focus:border-indigo-500 focus:bg-white focus:outline-none transition duration-200"
-                        placeholder="••••••••" required>
-                </div>
-
-                <button type="submit" 
-                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-lg transition duration-300 shadow-lg transform hover:-translate-y-1">
-                    MASUK SEKARANG
-                </button>
-            </form>
-        </div>
+    <div class="w-full max-w-sm p-8 bg-zinc-900 border border-zinc-800 rounded-lg shadow-2xl">
         
-        <div class="bg-gray-50 py-4 text-center border-t border-gray-100">
-            <p class="text-xs text-gray-500">&copy; 2025 ERP Apparel System</p>
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-light text-white tracking-[0.2em] uppercase">BOSSCAN</h1>
+            <p class="text-xs text-zinc-500 mt-2 tracking-widest uppercase">Apparel Management System</p>
         </div>
+
+        <form method="POST" action="{{ route('login') }}">
+            @csrf <div class="mb-6">
+                <label class="block text-zinc-500 text-[10px] uppercase tracking-wider mb-2 font-bold">Email Address</label>
+                <input type="email" name="email" required 
+                    class="w-full bg-black border-b border-zinc-700 text-white py-3 px-2 focus:outline-none focus:border-white transition-colors placeholder-zinc-700"
+                    placeholder="nama@email.com">
+            </div>
+
+            <div class="mb-10">
+                <label class="block text-zinc-500 text-[10px] uppercase tracking-wider mb-2 font-bold">Password</label>
+                <input type="password" name="password" required 
+                    class="w-full bg-black border-b border-zinc-700 text-white py-3 px-2 focus:outline-none focus:border-white transition-colors placeholder-zinc-700"
+                    placeholder="••••••••">
+            </div>
+
+            <button type="submit" 
+                class="w-full bg-white text-black font-bold py-4 rounded hover:bg-gray-200 transition-all duration-300 uppercase tracking-widest text-xs shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:shadow-[0_0_25px_rgba(255,255,255,0.3)]">
+                Masuk Sistem
+            </button>
+
+            <div class="mt-8 text-center">
+                <p class="text-[10px] text-zinc-700">
+                    &copy; {{ date('Y') }} Bosscan Apparel. <br>Secure Access Only.
+                </p>
+            </div>
+        </form>
     </div>
 
 </body>
